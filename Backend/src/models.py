@@ -32,9 +32,16 @@ class MakrovModel():
                 pre = name[i : i+self.order]
                 nextChar = name[i+self.order]
                 if pre not in self.model.keys():
-                    self.model[pre] = list()
-                
-                self.model[pre].append(nextChar)
+                    self.model[pre] = dict()
+                    
+                if nextChar in self.model[pre].keys():
+                    self.model[pre][nextChar] += 1
+                else:
+                    self.model[pre][nextChar] = 1    
+        for mkey in self.model.keys():
+            for k in self.model[mkey].keys():
+                self.model[mkey][k] /= len(self.model[mkey].values())
+        
                 
         db.close()
     
@@ -58,10 +65,18 @@ class MakrovModel():
                     pre = name[i : i+self.order]
                     nextChar = name[i+self.order]
                     if pre not in self.last_name_model.keys():
-                        self.last_name_model[pre] = list()
-                    
-                    self.last_name_model[pre].append(nextChar)
-                    
+                        self.last_name_model[pre] = dict()
+
+
+                    if nextChar in self.last_name_model[pre].keys():
+                        self.last_name_model[pre][nextChar] += 1
+                    else:
+                        self.last_name_model[pre][nextChar] = 1
+            
+            for mkey in self.last_name_model.keys():
+                for k in self.last_name_model[mkey].keys():
+                    self.last_name_model[mkey][k] /= len(self.last_name_model[mkey].values())
+            
             db.close()
     
  
@@ -100,6 +115,7 @@ class MakrovModel():
                 name = self.generateName(model, limit)
                 name = name[0].upper() + name[1:]
                 if name.lower() in compareList:
+                    print(name)
                     pass
                 else: 
                     namelist.append(name)
@@ -115,7 +131,9 @@ class MakrovModel():
         nextChar = ""
         
         #initializing
-        nextChar = random.choice(model[prefix])
+
+        nextChar = random.choices(list(model[prefix].keys()), model[prefix].values())
+        nextChar = str(nextChar[0])
         if nextChar != "*":
             name += nextChar
         
@@ -126,7 +144,8 @@ class MakrovModel():
         if limit > 0:
             while(nextChar != "*" and len(name) < limit):
                     if prefix in model.keys():
-                        nextChar = random.choice(model[prefix])
+                        nextChar = random.choices(list(model[prefix].keys()), model[prefix].values())
+                        nextChar = str(nextChar[0])
                         if nextChar != "*":
                             name += nextChar
                         prefix = prefix[1:] + nextChar
@@ -134,7 +153,8 @@ class MakrovModel():
         else:
             while(nextChar != "*"):
                 if prefix in model.keys():
-                    nextChar = random.choice(model[prefix])
+                    nextChar = random.choices(list(model[prefix].keys()), model[prefix].values())
+                    nextChar = str(nextChar[0])
                     if nextChar != "*":
                         name += nextChar
                     prefix = prefix[1:] + nextChar
