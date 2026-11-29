@@ -12,10 +12,11 @@ async function get_db_names() {
   })
 }
 
-async function get_names(db_name , amount) {
+async function get_names(db_name ,amount,order, with_last_names, allow_existing_names) {
+  console.log(with_last_names)
   const nameContainer = document.querySelector("#NameContainer");
   nameContainer.innerHTML = "";
-  await fetch(document.URL + "api/gen/" + `?db_name=${db_name}&amount=${amount}`).then(response => response.json()).then(data => {
+  await fetch(document.URL + "api/gen/" + `?db_name=${db_name}&amount=${amount}&order=${order}&with_last_names=${with_last_names}&allow_existing_names=${allow_existing_names}`).then(response => response.json()).then(data => {
     for(const [id, name] of Object.entries(data)){
       const nameCard = document.createElement("div");
       nameCard.classList.add("nameCard")
@@ -29,10 +30,14 @@ async function get_names(db_name , amount) {
 
 const nameButton = document.querySelector("#btn");
 nameButton.addEventListener("click", () => {
-  get_names(optionBtn.value, amountSelect.value)
+  get_names(optionBtn.value, amountSelect.value, order.value, withLastNames.checked, allowExistingNames.value)
 })
 
 const optionBtn = document.querySelector("#selectButton");
 const amountSelect = document.querySelector("#amount");
+const withLastNames = document.querySelector("#with_last_names");
+const order = document.querySelector("#order");
+const allowExistingNames = document.querySelector("#allow_existing_names");
+
 
 get_db_names()

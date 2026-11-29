@@ -99,11 +99,10 @@ html, body{
 }
 
 
-#selectButton, #amount{
+#selectButton, input{
   background-color: var(--accent-bg);
   border-radius: 0.5em;
   border: 0.1 solid var(--border);
   color: var(--text);
   padding: 0.2em 0.3em;
 }
-
