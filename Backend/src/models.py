@@ -2,14 +2,14 @@ import random
 import sqlite3
 
 class MakrovModel():
-    def __init__(self, db_name : str, order : int, prior:float = 0.0) -> None:
+    def __init__(self, db_name : str, order : int, prior:float = 0.0, withLastNames :bool = False) -> None:
         self.db_name  = db_name
         self.order = order
         self.prior = prior
         self.model = dict()
         self.last_name_model = dict()
         self.buildModel(prior)
-        if "lastnames" not in db_name.lower():
+        if "lastnames" not in db_name.lower() and withLastNames:
             self.buildLNModel(prior)
     
     
