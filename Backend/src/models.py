@@ -42,6 +42,7 @@ class MakrovModel():
         for mkey in self.model.keys():
             for k in self.model[mkey].keys():
                 self.model[mkey][k] /= len(self.model[mkey].values())
+                self.model[mkey][k] += prior
                 
             self.model[mkey]["?"] = prior
                 
@@ -79,6 +80,7 @@ class MakrovModel():
                 
                 for k in self.last_name_model[mkey].keys():
                     self.last_name_model[mkey][k] /= len(self.last_name_model[mkey].values())
+                    self.last_name_model[mkey][k] += prior
                 
                 #prior addition - add special character that means random letter
                 self.last_name_model[mkey]["?"] = prior
@@ -144,7 +146,8 @@ class MakrovModel():
             if nextChar == "?":
                 #prior - pick random letter
                 alph = "q w e r t y u i o p a s d f g h j k l z x c v b n m".split(" ")
-                name += random.choice(alph)
+                nextChar = random.choice(alph)
+                name += nextChar
                 pass 
             else:
                 name += nextChar
@@ -289,3 +292,97 @@ class MakrovModel():
         else:
             bo_name += str(self.back_off(prefix , model , bo_order, prior,abs(len(bo_name) - limit)))
             return bo_name
+
+
+
+def getNameFromList(db_name : str , amount:int , includeLastNames):
+    db = sqlite3.connect(f"src/DB/{db_name}")
+                        
+    cursor = db.cursor()
+    if "lastnames" in db_name.lower():
+        cursor.execute("""
+        SELECT name FROM last_names
+        ;
+        """)
+        db.commit()
+        dbNameList = cursor.fetchall()
+        namelist = []
+        for name in dbNameList:
+            name = name[0].lower()
+            namelist.append(name)
+        finalList = []
+        for i in range(amount):
+            name = random.choice(namelist)
+            if name not in finalList:
+                finalList.append(name[0].upper() + name[1:])
+            else:
+                i -= 1
+        db.close()
+        return finalList
+        
+    elif includeLastNames:
+        cursor.execute("""
+                SELECT name FROM names
+                ;
+                """)
+                        
+        db.commit()
+        dbNameList = cursor.fetchall()
+        fnamelist = []
+        for name in dbNameList:
+            name = name[0].lower()
+            fnamelist.append(name)
+        
+        cursor.execute("""
+        SELECT name FROM last_names
+        ;
+        """)
+        db.commit()
+        dbNameList = cursor.fetchall()
+        lnamelist = []
+        for name in dbNameList:
+            name = name[0].lower()
+            lnamelist.append(name)
+        
+        fnList = []
+        lnList = []
+        
+        for i in range(amount):
+            name = random.choice(fnamelist)
+            if name not in fnList:
+                fnList.append(name)
+        
+        for i in range(amount):
+            name = random.choice(lnamelist)
+            if name not in lnList:
+                lnList.append(name)
+        
+        finalList = []            
+        for fn , ln in zip(fnList, lnList):
+            fn = fn[0].upper() + fn[1:]
+            ln = ln[0].upper() + ln[1:]
+            finalList.append(f"{fn} {ln}")
+        db.close()
+        return finalList
+    
+    else:
+        cursor.execute("""
+        SELECT name FROM names
+        ;
+        """)
+        db.commit()
+        dbNameList = cursor.fetchall()
+        namelist = []
+        for name in dbNameList:
+            name = name[0].lower()
+            namelist.append(name)
+        finalList = []
+        for i in range(amount):
+            name = random.choice(namelist)
+            if name not in finalList:
+                finalList.append(name[0].upper() + name[1:])
+            else:
+                i -= 1
+        db.close()
+        return finalList
+        
