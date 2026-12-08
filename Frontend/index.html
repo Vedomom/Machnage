@@ -8,53 +8,99 @@
     <title>Machnage</title>
   </head>
   <body>
-    <div class="themeToggle">
+    <div class="ButtonsHContainer">
+      <div class="themeToggle">
         <button id="themeToggle">Toggle Theme</button>
       </div>
-    <div id="app">
-      
-      <div class="VContainer">
-        <div id = "NameContainer"></div>
-        <div id="options">
-          <div id="btn">Make Name</div>
-          <select name="SelectDB" id="selectButton">
-          </select>
-          <div class="HContainer">
-            <label for="amount">Amount</label>
-            <input type="number" id="amount" value="1" min="1" max="20"/>
-          </div> 
-          <div class="HContainer">
-            <label for="order">Order</label>
-            <input type="number" id="order" value="4" min="1" max="8">
-          </div>
-          <div class="HContainer">
-            <label for="Prior">Prior</label>
-            <input type="number" id="Prior" value="0.0" min="0.0" max="0.2" step="0.01">
-          </div>
-          <div class="HContainer">
-            <label for="Limit">Limit</label>
-            <input type="number" id="Limit" value="0" min="0" max = "20">
-          </div>
-          <div class="HContainer">
-            <label for="with_last_names">Include Last Names</label>
-            <input type="checkbox" id="with_last_names">
-          </div>
-          <div class="HContainer">
-            <label for="allow_existing_names">Allow Existing Names</label>
-            <input type="checkbox" id="allow_existing_names">
-          </div>
-          <div class="HContainer">
-            <label for="existing_names_only">Existing Names Only</label>
-            <input type="checkbox" id="existing_names_only">
-          </div>
-         
-      </div>
-      
-        
-      </div>
-      
-
+      <button class="btn" id="visitBtn" ><a href="https://github.com/vedomom" target="_blank">Visit Github</a></button>
     </div>
+    <div class="mainContainer">
+        <div id="app">
+      
+          <div class="VContainer">
+            <div id = "NameContainer"></div>
+            <div id="options">
+              
+              <div id="btn">Generate</div>
+              <label for="SelectDB">Select a Dataset</label>
+              <select name="SelectDB" id="selectButton">
+              </select>
+              <div class="HContainer">
+                <label for="amount">Amount
+                  <div class="hovercard">
+                  <div class="tooltip">The Amount of Names to Generate</div>
+                </div>
+                </input>
+                </label>
+                <input type="number" id="amount" value="1" min="1" max="20"/>
+                
+              </div> 
+              <div class="HContainer">
+                <label for="order">Order
+                  <div class="hovercard">
+                  <div class="tooltip">the "Order" of the Model - basically accuracey</div>
+                </div>
+                </label>
+                <input type="number" id="order" value="4" min="1" max="8">
+                
+              </div>
+              <div class="HContainer">
+                <label for="Prior">Prior
+                  <div class="hovercard">
+                  <div class="tooltip">Add Some Randomness to the Generation</div>
+                </div>
+                </label>
+                <input type="number" id="Prior" value="0.0" min="0.0" max="0.2" step="0.01">
+                
+              </div>
+              <div class="HContainer">
+                <label for="Limit">Limit
+                  <div class="hovercard">
+                  <div class="tooltip">Letter Limit to Each Name</div>
+                </div>
+                </label>
+                <input type="number" id="Limit" value="0" min="0" max = "20">
+                
+              </div>
+              <div class="HContainer">
+                <label for="with_last_names">Include Last Names
+                  <div class="hovercard">
+                    <div class="tooltip">whether or not to include last names - doesn't work with a last-names dataset</div>
+                  </div>
+                </label>
+                <input type="checkbox" id="with_last_names">
+                
+              </div>
+              <div class="HContainer">
+                <label for="allow_existing_names">Allow Existing Names
+                  <div class="hovercard">
+                  <div class="tooltip">Allow Names Already Present in the Dataset</div>
+                </div>
+                </label>
+                <input type="checkbox" id="allow_existing_names">
+                
+              </div>
+              <div class="HContainer">
+                <label for="existing_names_only">Existing Names Only
+                  <div class="hovercard">
+                  <div class="tooltip">Only Pick Names From the Dataset - no generation</div>
+                </div>
+                </label>
+                <input type="checkbox" id="existing_names_only">
+                
+              </div>
+            
+            </div>
+          
+          </div>
+        
+        </div>
+    </div>
+    
+    
     <script type="module" src="/src/main.js"></script>
   </body>
+  <footer>
+    
+  </footer>
 </html>

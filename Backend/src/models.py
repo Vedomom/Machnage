@@ -121,8 +121,11 @@ class MakrovModel():
             i = 0
             while i < length:
                 name = self.generateName(model, limit)
-                name = name[0].upper() + name[1:]
-                if name.lower() in compareList:
+                try:
+                    name = name[0].upper() + name[1:]
+                except IndexError as ie:
+                    pass
+                if name.lower() in compareList or not name:
                     print(name)
                     pass
                 else: 

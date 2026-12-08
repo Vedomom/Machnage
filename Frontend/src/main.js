@@ -45,5 +45,8 @@ get_db_names()
 const themeTgl = document.querySelector("#themeToggle");
 themeTgl.addEventListener("click", () => {
   document.documentElement.classList.toggle("dark-mode");
-  console.log(document);
 })
+
+if(window.matchMedia("(prefers-color-scheme: dark)").matches){
+  document.documentElement.classList.toggle("dark-mode");
+}
