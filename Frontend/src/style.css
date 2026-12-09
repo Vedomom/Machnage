@@ -284,3 +284,11 @@ label:hover .hovercard{
   transition-delay: 0.5s;
   transition: 0.5s all ease-in-out;
 }
+
+.logo{
+  transition: 0.3s all ease-in-out;
+}
+
+.logo:hover{
+  transform: scale(1.5);
+}
